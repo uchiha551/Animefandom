@@ -1,0 +1,248 @@
+İndex
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Keşif Merkezi</title>
+    <style>
+        /* Genel Tasarım (Derin Siyah ve Neon Detaylar) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0d0e15;
+            color: #c5c6c7;
+        }
+
+        header {
+            background-color: #1a1c23;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #ff4757; /* Savaşçı Kırmızısı Hat */
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 5px 0 0 0;
+            color: #ff4757;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* Anime Seçim Alanı (Butonlar) */
+        .selector-area {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .selector-title {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .anime-btn {
+            background-color: #1a1c23;
+            color: #ffffff;
+            border: 2px solid #2f3342;
+            padding: 12px 24px;
+            margin: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Seçim butonlarının üzerine gelince parlaması */
+        .anime-btn:hover {
+            border-color: #ff4757;
+            color: #ff4757;
+            transform: scale(1.05);
+        }
+
+        /* Aktif/Seçili Buton Stili */
+        .anime-btn.active {
+            background-color: #ff4757;
+            color: #0d0e15;
+            border-color: #ff4757;
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Dinamik İçerik Kutusu */
+        .content-box {
+            background-color: #1a1c23;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #2f3342;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            display: none; /* İlk başta boş görünecek, tıklanınca açılacak */
+        }
+
+        .anime-title {
+            color: #ffffff;
+            font-size: 2rem;
+            margin-top: 0;
+            border-bottom: 2px solid #2f3342;
+            padding-bottom: 10px;
+        }
+
+        .section-title {
+            color: #ff4757;
+            font-size: 1.2rem;
+            margin-top: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .story-text {
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* Karakter Özellikleri Listesi */
+        .char-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .char-item {
+            background-color: #0d0e15;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2ed573; /* Yeşil kılıç/güç çizgisi */
+        }
+
+        .char-name {
+            font-weight: bold;
+            color: #2ed573;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #555964;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Anime Bilgi Paneli</h1>
+        <p>İstediğin Evreni Seç ve Keşfet</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Anime Seçme Butonları -->
+        <div class="selector-area">
+            <div class="selector-title">Hakkında bilgi almak istediğin animeyi seç:</div>
+            <button class="anime-btn" onclick="animeSec('onepiece', this)">One Piece</button>
+            <button class="anime-btn" onclick="animeSec('naruto', this)">Naruto</button>
+            <button class="anime-btn" onclick="animeSec('demonslayer', this)">Demon Slayer</button>
+        </div>
+
+        <!-- Bilgilerin Geldiği Dinamik Kutu -->
+        <div id="dinamikKutu" class="content-box">
+            <h2 id="baslik" class="anime-title">Anime Adı</h2>
+            
+            <div class="section-title">️ Hikayesi</div>
+            <p id="hikaye" class="story-text">Hikaye buraya gelecek...</p>
+            
+            <div class="section-title">⚔️ Öne Çıkan Karakterler ve Özellikleri</div>
+            <div id="karakterler">
+                <!-- Karakterler JavaScript ile buraya eklenecek -->
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Akıllı Anime Veritabanı | Notlar Uygulamasından Geliştirildi.
+    </footer>
+
+    <!-- Sitenin Beyni: JavaScript Kodları -->
+    <script>
+        // Tüm anime verilerini buraya kaydediyoruz
+        const animeVerileri = {
+            onepiece: {
+                baslik: "One Piece",
+                hikaye: "Gol D. Roger adlı Korsanlar Kralı, idam edilmeden önce tüm servetini 'One Piece' adındaki gizli bir yerde bıraktığını söyler. Bu olay Büyük Korsan Çağı'nı başlatır. Kahramanımız Monkey D. Luffy de kendi tayfasını toplayıp denize açılır ve Korsanlar Kralı olmak için tehlikeli okyanuslarda maceralara atılır.",
+                karakterler: [
+                    { isim: "Roronoa Zoro", ozellik: "Üç kılıç kullanır. Tayfanın sağ koludur. Dünyanın en güçlü kılıç ustası olma sözü vermiştir ve ölümcül yaralar alsa bile asla pes etmez." },
+                    { isim: "Monkey D. Luffy", ozellik: "Lastik güçlerine sahiptir. Hasır Şapka tayfasının kaptanıdır. Özgürlüğüne düşkündür ve arkadaşları için tüm dünyayı karşısına alabilir." }
+                ]
+            },
+            naruto: {
+                baslik: "Naruto",
+                hikaye: "Doğduğu gün köyünü korumak için içine Dokuz Kuyruklu Tilki mühürlenen Naruto Uzumaki, köylüler tarafından dışlanarak büyür. Ancak o, herkesin saygısını kazanmak ve köyün lideri (Hokage) olmak için bitmek bilmeyen bir azimle çalışır ve kendi ninja yolunu çizer.",
+                karakterler: [
+                    { isim: "Naruto Uzumaki", ozellik: "Gölge Klonu ve Rasengan tekniklerinde ustadır. İçindeki tilkinin muazzam çakra gücünü kullanabilir. En büyük gücü asla vazgeçmemesidir." },
+                    { isim: "Sasuke Uchiha", ozellik: "Şaringan göz yeteneğine sahiptir. Yıldırım elementini (Çidori) kullanır. İntikam peşinde koşan dahi bir ninjadır." }
+                ]
+            },
+            demonslayer: {
+                baslik: "Demon Slayer (Kimetsu no Yaiba)",
+                hikaye: "Ailesi iblisler tarafından katledilen ve kız kardeşi Nezuko bir iblise dönüşen Tanjiro Kamado'nun hikayesidir. Tanjiro, hem kardeşini tekrar insana dönüştürmek hem de ailesinin intikamını almak için İblis Keser Birliği'ne katılır ve zorlu bir eğitime başlar.",
+                karakterler: [
+                    { isim: "Tanjiro Kamado", ozellik: "Su Nefesi ve Güneş Nefesi tekniklerini kullanır. İnanılmaz derecede güçlü bir koku alma duyusuna ve merhametli bir kalbe sahiptir." },
+                    { isim: "Zenitsu Agatsuma", ozellik: "Korkak bir yapısı vardır ama uykuya daldığında ya da bayıldığında Yıldırım Nefesi'nin ilk formunu ışık hızında kullanarak düşmanlarını tek hamlede yok eder." }
+                ]
+            }
+        };
+
+        // Butona tıklandığında çalışan fonksiyon
+        function animeSec(animeAnahtari, butonElementi) {
+            // Önce tüm butonlardaki 'active' yani parlama sınıfını kaldırıyoruz
+            const butonlar = document.querySelectorAll('.anime-btn');
+            butonlar.forEach(btn => btn.classList.remove('active'));
+
+            // Sadece tıklanan butonu parlatıyoruz
+            butonElementi.classList.add('active');
+
+            // İlgili animenin verilerini çekiyoruz
+            const veri = animeVerileri[animeAnahtari];
+
+            // Web sayfasındaki yazıları değiştiriyoruz
+            document.getElementById('baslik').innerText = veri.baslik;
+            document.getElementById('hikaye').innerText = veri.hikaye;
+
+            // Karakterler listesini temizleyip yeniden dolduruyoruz
+            const karakterlerKutusu = document.getElementById('karakterler');
+            karakterlerKutusu.innerHTML = ""; // İçini boşalt
+
+            veri.karakterler.forEach(karakter => {
+                karakterlerKutusu.innerHTML += `
+                    <div class="char-item">
+                        <span class="char-name">${karakter.isim}</span>
+                        <span>${karakter.ozellik}</span>
+                    </div>
+                `;
+            });
+
+            // Bilgi kutusunu görünür yapıyoruz
+            document.getElementById('dinamikKutu').style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
+
